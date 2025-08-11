@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Sistem Informasi — Marketing • Keuangan • Manajemen Perkantoran</title>
+  <meta name="description" content="Template single-file untuk website marketing, laporan keuangan, dan manajemen perkantoran." />
+
+  <style>
+    :root{--bg:#0b1020;--card:#0f1724;--muted:#9aa8bf;--accent:#60a5fa;--success:#34d399}
+    *{box-sizing:border-box}html,body{height:100%}body{margin:0;font-family:Inter, system-ui, Arial;color:#e8f0ff;background:linear-gradient(180deg,#061022,#0b1020);-webkit-font-smoothing:antialiased;padding:20px}
+    .wrap{max-width:1100px;margin:0 auto}
+    header{display:flex;align-items:center;justify-content:space-between;gap:16px}
+    .brand{display:flex;gap:12px;align-items:center}
+    .logo{width:52px;height:52px;border-radius:10px;background:linear-gradient(135deg,var(--accent),#34d399);display:flex;align-items:center;justify-content:center;color:#052018;font-weight:800}
+    nav a{color:var(--muted);text-decoration:none;margin-left:14px}
+    .grid{display:grid;grid-template-columns:1fr 320px;gap:18px;margin-top:18px}
+    .card{background:var(--card);padding:14px;border-radius:12px;border:1px solid rgba(255,255,255,0.03)}
+    h2{margin:0 0 8px 0}
+    .section{margin-bottom:14px}
+    .flex{display:flex;gap:12px;align-items:center}
+    .btn{padding:8px 12px;border-radius:8px;border:none;cursor:pointer}
+    .btn-primary{background:var(--accent);color:#052018}
+    .btn-ghost{background:transparent;border:1px solid rgba(255,255,255,0.04);color:var(--muted)}
+    table{width:100%;border-collapse:collapse;margin-top:8px}
+    th,td{padding:8px;border-bottom:1px solid rgba(255,255,255,0.03);text-align:left}
+    .kpi{display:flex;gap:10px}
+    .kpi .item{background:rgba(255,255,255,0.02);padding:10px;border-radius:8px;min-width:120px}
+    .small{font-size:13px;color:var(--muted)}
+    .form-group{display:flex;flex-direction:column;gap:6px;margin-bottom:8px}
+    input,textarea,select{padding:8px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:inherit}
+    .task{display:flex;justify-content:space-between;align-items:center;padding:8px;background:rgba(255,255,255,0.01);border-radius:8px;margin-bottom:6px}
+    footer{margin-top:18px;color:var(--muted);text-align:center;font-size:13px}
+    @media (max-width:980px){.grid{grid-template-columns:1fr}.brand h1{font-size:16px}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="logo">XR</div>
+        <div>
+          <h1 style="margin:0;font-size:18px">Sistem Informasi — Marketing • Keuangan • Manajemen</h1>
+          <div class="small">Pembuat: <strong>Derren Tristan Geraldo</strong> — X RPL</div>
+        </div>
+      </div>
+      <nav>
+        <a href="#marketing">Marketing</a>
+        <a href="#keuangan">Keuangan</a>
+        <a href="#manajemen">Manajemen</a>
+      </nav>
+    </header>
+
+    <main class="grid">
+      <section>
+        <!-- Marketing -->
+        <div class="card section" id="marketing">
+          <h2>Marketing — Dashboard</h2>
+          <p class="small">Kelola kampanye, leads, dan analitik pemasaran.</p>
+
+          <div class="kpi" style="margin-top:12px">
+            <div class="item"><div class="small">Leads Baru</div><div style="font-weight:700;font-size:18px">128</div></div>
+            <div class="item"><div class="small">Konversi</div><div style="font-weight:700;font-size:18px">24%</div></div>
+            <div class="item"><div class="small">Biaya / Lead</div><div style="font-weight:700;font-size:18px">Rp 45.000</div></div>
+          </div>
+
+          <div style="margin-top:14px">
+            <canvas id="chartMarketing" height="120"></canvas>
+          </div>
+
+          <div style="margin-top:12px;display:flex;gap:10px;align-items:center">
+            <button class="btn btn-primary" onclick="openCampaignModal()">Buat Kampanye Baru</button>
+            <button class="btn btn-ghost" onclick="downloadLeadsCSV()">Export Leads (CSV)</button>
+          </div>
+
+          <h3 style="margin-top:12px">Daftar Leads</h3>
+          <table>
+            <thead><tr><th>Nama</th><th>Email/WA</th><th>Sumber</th><th>Status</th></tr></thead>
+            <tbody id="leadsTbody"></tbody>
+          </table>
+        </div>
+
+        <!-- Keuangan -->
+        <div class="card section" id="keuangan" style="margin-top:14px">
+          <h2>Laporan Keuangan</h2>
+          <p class="small">Lihat ringkasan pemasukan, pengeluaran, dan neraca sederhana.</p>
+
+          <div style="display:flex;gap:12px;margin-top:10px;flex-wrap:wrap">
+            <div style="flex:1;min-width:220px">
+              <div class="small">Pemasukan Bulanan</div>
+              <div style="font-weight:700;font-size:20px">Rp 85.450.000</div>
+            </div>
+            <div style="flex:1;min-width:220px">
+              <div class="small">Pengeluaran Bulanan</div>
+              <div style="font-weight:700;font-size:20px">Rp 58.300.000</div>
+            </div>
+            <div style="flex:1;min-width:220px">
+              <div class="small">Laba Bersih</div>
+              <div style="font-weight:700;font-size:20px;color:var(--success)">Rp 27.150.000</div>
+            </div>
+          </div>
+
+          <div style="margin-top:12px">
+            <canvas id="chartKeuangan" height="120"></canvas>
+          </div>
+
+          <h3 style="margin-top:12px">Jurnal Transaksi Terakhir</h3>
+          <table>
+            <thead><tr><th>Tanggal</th><th>Deskripsi</th><th>Tipe</th><th>Nominal</th></tr></thead>
+            <tbody id="transaksiTbody"></tbody>
+          </table>
+
+          <div style="margin-top:10px;display:flex;gap:8px">
+            <button class="btn btn-primary" onclick="addSampleIncome()">Tambah Pemasukan (Demo)</button>
+            <button class="btn btn-ghost" onclick="exportFinanceCSV()">Export Laporan (CSV)</button>
+          </div>
+        </div>
+
+        <!-- Manajemen -->
+        <div class="card section" id="manajemen" style="margin-top:14px">
+          <h2>Manajemen Perkantoran</h2>
+          <p class="small">Tugas, inventaris, dan alur kerja perkantoran.</p>
+
+          <div style="margin-top:10px">
+            <h4>Daftar Tugas</h4>
+            <div id="tasks"></div>
+            <div style="margin-top:8px">
+              <input id="taskInput" placeholder="Tugas baru..." style="width:60%;padding:8px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:inherit" />
+              <button class="btn btn-primary" onclick="addTask()">Tambah</button>
+            </div>
+          </div>
+
+          <div style="margin-top:12px">
+            <h4>Inventaris Singkat</h4>
+            <table>
+              <thead><tr><th>Item</th><th>Jumlah</th><th>Kondisi</th></tr></thead>
+              <tbody>
+                <tr><td>PC Kantor</td><td>8</td><td>Baik</td></tr>
+                <tr><td>Printer</td><td>2</td><td>Baik</td></tr>
+                <tr><td>Proyektor</td><td>1</td><td>Perlu Perbaikan</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+        </div>
+
+      </section>
+
+      <aside>
+        <div class="card">
+          <h3>Kontrol Cepat</h3>
+          <div class="small">Masukkan data demo atau unduh laporan.</div>
+
+          <hr style="margin:8px 0;border:none;border-top:1px solid rgba(255,255,255,0.03)" />
+
+          <h4>Form Kontak / Lead</h4>
+          <div class="form-group"><input id="leadNama" placeholder="Nama"/></div>
+          <div class="form-group"><input id="leadContact" placeholder="Email atau WA"/></div>
+          <div class="form-group"><select id="leadSumber"><option value="Website">Website</option><option value="Iklan">Iklan</option><option value="Rekomendasi">Rekomendasi</option></select></div>
+          <div style="display:flex;gap:8px"><button class="btn btn-primary" onclick="addLeadFromPanel()">Tambah Lead</button><button class="btn btn-ghost" onclick="clearDemoData()">Bersihkan Demo</button></div>
+
+          <hr style="margin:10px 0;border:none;border-top:1px solid rgba(255,255,255,0.03)" />
+
+          <h4>Ringkasan</h4>
+          <div class="small">Data demo yang tersimpan hanya di browser (local JS). Untuk produksi, sambungkan ke backend / database.</div>
+        </div>
+
+        <div class="card" style="margin-top:12px">
+          <h4>Informasi Pembuat</h4>
+          <p class="small" style="margin:6px 0">Dibuat oleh <strong>Derren Tristan Geraldo</strong> — Kelas: <strong>X RPL</strong></p>
+          <p class="small" style="margin:6px 0">Versi demo • HTML tunggal • Tidak ada penyimpanan server</p>
+        </div>
+      </aside>
+    </main>
+
+    <footer>
+      <div class="small">© 2025 — Derren Tristan Geraldo (X RPL). Template untuk belajar dan presentasi.</div>
+    </footer>
+  </div>
+
+  <!-- Libraries -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <script>
+    // --- Sample data stores (in-memory) ---
+    const leads = [
+      {name:'Ayu Putri', contact:'ayu@mail.com', source:'Website', status:'New'},
+      {name:'Budi Santoso', contact:'08123456789', source:'Iklan', status:'Contacted'}
+    ];
+    const transaksi = [
+      {date:'2025-07-01', desc:'Penjualan Produk A', type:'Income', amount:12000000},
+      {date:'2025-07-03', desc:'Pembelian Bahan', type:'Expense', amount:4000000},
+      {date:'2025-07-08', desc:'Gaji Karyawan', type:'Expense', amount:6000000}
+    ];
+    const tasksList = [
+      {text:'Menyiapkan laporan mingguan', done:false},
+      {text:'Rapat tim marketing Jumat', done:false}
+    ];
+
+    // --- Render functions ---
+    function renderLeads(){
+      const tbody = document.getElementById('leadsTbody'); tbody.innerHTML='';
+      leads.forEach(l=>{
+        const tr = document.createElement('tr');
+        tr.innerHTML = `<td>${l.name}</td><td>${l.contact}</td><td>${l.source}</td><td>${l.status}</td>`;
+        tbody.appendChild(tr);
+      });
+    }
+    function renderTransaksi(){
+      const tb = document.getElementById('transaksiTbody'); tb.innerHTML='';
+      transaksi.slice().reverse().forEach(t=>{
+        const tr = document.createElement('tr');
+        tr.innerHTML = `<td>${t.date}</td><td>${t.desc}</td><td>${t.type}</td><td>Rp ${t.amount.toLocaleString('id')}</td>`;
+        tb.appendChild(tr);
+      });
+    }
+    function renderTasks(){
+      const wrapper = document.getElementById('tasks'); wrapper.innerHTML='';
+      tasksList.forEach((task,i)=>{
+        const el = document.createElement('div'); el.className='task';
+        el.innerHTML = `<div><input type=checkbox ${task.done? 'checked':''} onchange="toggleTask(${i},this.checked)" /> <span style="margin-left:8px">${task.text}</span></div><div><button class='btn btn-ghost' onclick="removeTask(${i})">Hapus</button></div>`;
+        wrapper.appendChild(el);
+      });
+    }
+
+    // --- Actions ---
+    function addLeadFromPanel(){
+      const name = document.getElementById('leadNama').value.trim();
+      const contact = document.getElementById('leadContact').value.trim();
+      const source = document.getElementById('leadSumber').value;
+      if(!name || !contact) return alert('Isi nama dan kontak');
+      leads.push({name, contact, source, status:'New'});
+      document.getElementById('leadNama').value='';document.getElementById('leadContact').value='';
+      renderLeads();
+    }
+    function downloadLeadsCSV(){
+      if(leads.length===0) return alert('Tidak ada leads');
+      const rows = [['Nama','Kontak','Sumber','Status'], ...leads.map(l=>[l.name,l.contact,l.source,l.status])];
+      const csv = rows.map(r=>r.map(c=>`"${(''+c).replace(/"/g,'""')}"`).join(',')).join('\n');
+      const blob = new Blob([csv],{type:'text/csv'}); const url = URL.createObjectURL(blob);
+      const a = document.createElement('a'); a.href = url; a.download = 'leads.csv'; a.click(); URL.revokeObjectURL(url);
+    }
+
+    function exportFinanceCSV(){
+      const rows = [['Tanggal','Deskripsi','Tipe','Nominal'], ...transaksi.map(t=>[t.date,t.desc,t.type,t.amount])];
+      const csv = rows.map(r=>r.map(c=>`"${(''+c).replace(/"/g,'""')}"`).join(',')).join('\n');
+      const blob = new Blob([csv],{type:'text/csv'}); const url = URL.createObjectURL(blob);
+      const a = document.createElement('a'); a.href = url; a.download = 'laporan_keuangan.csv'; a.click(); URL.revokeObjectURL(url);
+    }
+
+    function addSampleIncome(){
+      const now = new Date(); const d = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`;
+      transaksi.push({date:d, desc:'Penjualan Demo', type:'Income', amount:3500000}); renderTransaksi(); updateKeuanganChart();
+    }
+
+    function clearDemoData(){ leads.length=0; transaksi.length=0; tasksList.length=0; renderLeads(); renderTransaksi(); renderTasks(); updateMarketingChart(); updateKeuanganChart(); }
+
+    // tasks
+    function addTask(){ const v = document.getElementById('taskInput').value.trim(); if(!v) return; tasksList.push({text:v,done:false}); document.getElementById('taskInput').value=''; renderTasks(); }
+    function toggleTask(i, val){ tasksList[i].done = val; renderTasks(); }
+    function removeTask(i){ tasksList.splice(i,1); renderTasks(); }
+
+    // campaign modal (simple prompt)
+    function openCampaignModal(){ const name = prompt('Nama kampanye:'); if(!name) return; alert('Kampanye "'+name+'" dibuat (demo)'); }
+
+    // --- Charts ---
+    let marketingChart, keuanganChart;
+    function initCharts(){
+      const ctxM = document.getElementById('chartMarketing').getContext('2d');
+      marketingChart = new Chart(ctxM, {type:'line', data:{labels:['Minggu 1','Minggu 2','Minggu 3','Minggu 4'], datasets:[{label:'Leads',data:[30,45,20,33],fill:false}]}, options:{responsive:true,maintainAspectRatio:false}});
+
+      const ctxK = document.getElementById('chartKeuangan').getContext('2d');
+      keuanganChart = new Chart(ctxK, {type:'bar', data:{labels:['Apr','Mei','Jun','Jul'], datasets:[{label:'Pemasukan',data:[50000000,60000000,70000000,85450000]},{label:'Pengeluaran',data:[30000000,35000000,40000000,58300000]}]}, options:{responsive:true,maintainAspectRatio:false}});
+    }
+    function updateMarketingChart(){ if(marketingChart){ marketingChart.data.datasets[0].data = [Math.random()*60,Math.random()*60,Math.random()*60,Math.random()*60].map(n=>Math.round(n)); marketingChart.update(); }}
+    function updateKeuanganChart(){ if(keuanganChart){ keuanganChart.data.datasets[0].data = transaksi.slice(-4).map((t,i)=> t.type==='Income'? t.amount : 0 ); keuanganChart.data.datasets[1].data = transaksi.slice(-4).map((t,i)=> t.type==='Expense'? t.amount : 0 ); keuanganChart.update(); }}
+
+    // init
+    function boot(){ renderLeads(); renderTransaksi(); renderTasks(); initCharts(); }
+    window.onload = boot;
+  </script>
+</body>
+</html>
